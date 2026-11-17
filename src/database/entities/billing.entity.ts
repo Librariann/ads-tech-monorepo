@@ -192,6 +192,65 @@ export class BillingTransaction {
   metadata: Record<string, unknown> = {};
 }
 
+@Entity({ name: 'billing_payment_attempts' })
+@Index(['workspaceId', 'idempotencyKey'], { unique: true })
+@Index(['orderId'], { unique: true })
+@Index('UQ_billing_payment_attempts_pending_workspace', ['workspaceId'], {
+  unique: true,
+  where: `"status" = 'pending'`,
+})
+export class BillingPaymentAttempt {
+  @PrimaryGeneratedColumn({ type: 'bigint' })
+  id: string;
+
+  @Column({ name: 'workspace_id', type: 'bigint' })
+  workspaceId: string;
+
+  @ManyToOne(() => Workspace, { onDelete: 'RESTRICT' })
+  @JoinColumn({ name: 'workspace_id' })
+  workspace: Workspace;
+
+  @Column({ name: 'plan_id', type: 'bigint' })
+  planId: string;
+
+  @ManyToOne(() => Plan, { onDelete: 'RESTRICT' })
+  @JoinColumn({ name: 'plan_id' })
+  plan: Plan;
+
+  @Column({ type: 'enum', enum: PaymentProvider })
+  provider: PaymentProvider;
+
+  @Column({ name: 'idempotency_key', length: 100 })
+  idempotencyKey: string;
+
+  @Column({ name: 'order_id', length: 100 })
+  orderId: string;
+
+  @Column({ type: 'enum', enum: BillingTransactionStatus })
+  status: BillingTransactionStatus;
+
+  @Column({ type: 'numeric', precision: 20, scale: 6 })
+  amount: string;
+
+  @Column({ type: 'char', length: 3 })
+  currency: string;
+
+  @Column({ name: 'provider_payment_id', nullable: true })
+  providerPaymentId?: string;
+
+  @Column({ name: 'provider_result', type: 'jsonb', nullable: true })
+  providerResult?: Record<string, unknown>;
+
+  @Column({ name: 'expires_at', type: 'timestamptz' })
+  expiresAt: Date;
+
+  @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
+  createdAt: Date;
+
+  @UpdateDateColumn({ name: 'updated_at', type: 'timestamptz' })
+  updatedAt: Date;
+}
+
 @Entity({ name: 'billing_webhook_events' })
 @Index(['provider', 'providerEventId'], { unique: true })
 export class BillingWebhookEvent {

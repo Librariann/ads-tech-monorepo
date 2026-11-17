@@ -3,6 +3,10 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { EntityManager, In, Not, Repository } from 'typeorm';
 import { AdAccount } from '../database/entities/advertising.entity';
 import {
+  GoogleAdsAccountCreation,
+  RESERVED_CREATION_STATUSES,
+} from '../database/entities/google-ads-account-creation.entity';
+import {
   PlanEntitlement,
   UsageEvent,
 } from '../database/entities/billing.entity';
@@ -44,6 +48,8 @@ export class EntitlementService {
     private readonly adAccountsRepository: Repository<AdAccount>,
     @InjectRepository(UsageEvent)
     private readonly usageEventsRepository: Repository<UsageEvent>,
+    @InjectRepository(GoogleAdsAccountCreation)
+    private readonly creationsRepository: Repository<GoogleAdsAccountCreation>,
   ) {}
 
   async check(
@@ -150,7 +156,7 @@ export class EntitlementService {
     }
 
     if (resource === EntitlementResource.AD_ACCOUNTS) {
-      return this.getRepository(
+      const registered = await this.getRepository(
         manager,
         AdAccount,
         this.adAccountsRepository,
@@ -160,6 +166,14 @@ export class EntitlementService {
           status: Not(AdAccountStatus.DISCONNECTED),
         },
       });
+      const reserved = await this.getRepository(
+        manager,
+        GoogleAdsAccountCreation,
+        this.creationsRepository,
+      ).count({
+        where: { workspaceId, status: In(RESERVED_CREATION_STATUSES) },
+      });
+      return registered + reserved;
     }
 
     const usageResources =

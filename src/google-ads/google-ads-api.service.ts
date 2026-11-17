@@ -1,5 +1,6 @@
 import {
   BadGatewayException,
+  ConflictException,
   Injectable,
   ServiceUnavailableException,
 } from '@nestjs/common';
@@ -7,6 +8,10 @@ import { ConfigService } from '@nestjs/config';
 import { GoogleAdsHttpService } from './google-ads-http.service';
 import { GoogleAdsHttpError } from './google-ads-http.service';
 import { GoogleAdsOAuthService } from './google-ads-oauth.service';
+import {
+  allowLocalGoogleAdsTestAccounts,
+  isConnectableGoogleAdsAccount,
+} from './google-ads-account-policy';
 import {
   AccessibleGoogleAdsAccount,
   GoogleAdsSearchResponse,
@@ -41,10 +46,22 @@ export class GoogleAdsApiService {
       );
 
       const directAccounts: AccessibleGoogleAdsAccount[] = [];
+      let disabledAccounts = 0;
       for (const customerId of customerIds) {
-        directAccounts.push(
-          await this.getDirectAccount(customerId, accessToken),
-        );
+        try {
+          directAccounts.push(
+            await this.getDirectAccount(customerId, accessToken),
+          );
+        } catch (error) {
+          if (!this.isCustomerNotEnabled(error)) throw error;
+          disabledAccounts++;
+        }
+      }
+      if (!directAccounts.length && disabledAccounts > 0) {
+        throw new ConflictException({
+          code: 'GOOGLE_ADS_CUSTOMER_NOT_ENABLED',
+          message: 'The accessible Google Ads accounts are not enabled',
+        });
       }
 
       const accounts = new Map<string, AccessibleGoogleAdsAccount>();
@@ -133,8 +150,11 @@ export class GoogleAdsApiService {
       customer_client.status,
       customer_client.test_account,
       customer_client.level
-    FROM customer_client
-    WHERE customer_client.status = 'ENABLED'`;
+    FROM customer_client${
+      allowLocalGoogleAdsTestAccounts()
+        ? ''
+        : " WHERE customer_client.status = 'ENABLED'"
+    }`;
     const accounts: AccessibleGoogleAdsAccount[] = [];
     let pageToken: string | undefined;
 
@@ -148,7 +168,14 @@ export class GoogleAdsApiService {
       );
       for (const result of response.results ?? []) {
         const customer = result.customerClient;
-        if (!customer || customer.id === managerCustomerId) {
+        if (
+          !customer ||
+          customer.id === managerCustomerId ||
+          !isConnectableGoogleAdsAccount({
+            status: customer.status || 'UNKNOWN',
+            testAccount: Boolean(customer.testAccount),
+          })
+        ) {
           continue;
         }
         accounts.push({
@@ -183,20 +210,34 @@ export class GoogleAdsApiService {
   }
 
   private headers(accessToken: string, loginCustomerId?: string) {
-    const developerToken = this.configService
-      .get<string>('GOOGLE_ADS_DEVELOPER_TOKEN')
-      ?.trim();
-    if (!developerToken) {
-      throw new ServiceUnavailableException(
-        'GOOGLE_ADS_DEVELOPER_TOKEN is not configured',
-      );
-    }
-
     return {
       Authorization: `Bearer ${accessToken}`,
-      'developer-token': developerToken,
       ...(loginCustomerId ? { 'login-customer-id': loginCustomerId } : {}),
     };
+  }
+
+  private isCustomerNotEnabled(error: unknown) {
+    if (!(error instanceof GoogleAdsHttpError) || error.status !== 403)
+      return false;
+    const body = error.body as {
+      error?: {
+        details?: {
+          errors?: { errorCode?: { authorizationError?: string } }[];
+        }[];
+      };
+    } | null;
+    const details = body?.error?.details;
+    return (
+      Array.isArray(details) &&
+      details.some(
+        (detail) =>
+          Array.isArray(detail?.errors) &&
+          detail.errors.some(
+            (item) =>
+              item?.errorCode?.authorizationError === 'CUSTOMER_NOT_ENABLED',
+          ),
+      )
+    );
   }
 
   private baseUrl() {

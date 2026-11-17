@@ -9,6 +9,10 @@ import { RedisModule } from './redis/redis.module';
 import { databaseEntities } from './database/entities';
 import { WorkspacesModule } from './workspaces/workspaces.module';
 import { BillingModule } from './billing/billing.module';
+import { GoogleAdsModule } from './google-ads/google-ads.module';
+import { AdminModule } from './admin/admin.module';
+import { MetaAdsModule } from './meta-ads/meta-ads.module';
+import { NaverAdsModule } from './naver-ads/naver-ads.module';
 
 @Module({
   imports: [
@@ -34,6 +38,10 @@ import { BillingModule } from './billing/billing.module';
     UsersModule,
     AuthModule,
     WorkspacesModule,
+    GoogleAdsModule,
+    MetaAdsModule,
+    NaverAdsModule,
+    AdminModule,
   ],
   controllers: [AppController],
   providers: [AppService],

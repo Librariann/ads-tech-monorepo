@@ -72,7 +72,7 @@ export class WorkspaceMembersService {
     });
   }
 
-  findInvitationsForUser(userId: string) {
+  async findInvitationsForUser(userId: string) {
     return this.dataSource
       .getRepository(WorkspaceMember)
       .find({
@@ -89,7 +89,7 @@ export class WorkspaceMembersService {
       );
   }
 
-  acceptInvitation(userId: string, invitationId: string) {
+  async acceptInvitation(userId: string, invitationId: string) {
     return this.dataSource.transaction('SERIALIZABLE', async (manager) => {
       const member = await this.findInvitationOrFail(
         manager,

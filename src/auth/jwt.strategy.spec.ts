@@ -36,6 +36,7 @@ describe('JwtStrategy', () => {
       email: payload.email,
       displayName: 'Owner',
       status: UserStatus.ACTIVE,
+      isPlatformAdmin: false,
     } as never);
 
     await expect(strategy.validate(payload)).resolves.toEqual({
@@ -43,6 +44,7 @@ describe('JwtStrategy', () => {
       email: payload.email,
       displayName: 'Owner',
       sessionId: payload.sid,
+      isPlatformAdmin: false,
     });
   });
 

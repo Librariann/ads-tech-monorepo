@@ -1,6 +1,10 @@
 import { Repository } from 'typeorm';
 import { AdAccount } from '../database/entities/advertising.entity';
 import {
+  GoogleAdsAccountCreation,
+  RESERVED_CREATION_STATUSES,
+} from '../database/entities/google-ads-account-creation.entity';
+import {
   PlanEntitlement,
   Subscription,
   UsageEvent,
@@ -42,7 +46,12 @@ describe('EntitlementService workspace member limits', () => {
   const membersRepository = {
     count: jest.fn(),
   } as unknown as jest.Mocked<Repository<WorkspaceMember>>;
-  const adAccountsRepository = {} as Repository<AdAccount>;
+  const adAccountsRepository = { count: jest.fn() } as unknown as jest.Mocked<
+    Repository<AdAccount>
+  >;
+  const creationsRepository = { count: jest.fn() } as unknown as jest.Mocked<
+    Repository<GoogleAdsAccountCreation>
+  >;
   const usageEventsRepository = {} as Repository<UsageEvent>;
   let service: EntitlementService;
 
@@ -56,7 +65,49 @@ describe('EntitlementService workspace member limits', () => {
       membersRepository,
       adAccountsRepository,
       usageEventsRepository,
+      creationsRepository,
     );
+  });
+
+  it('includes all unresolved creation reservations in the shared ad account quota', async () => {
+    adAccountsRepository.count.mockResolvedValue(1);
+    creationsRepository.count.mockResolvedValue(1);
+    await expect(
+      service.assertCanConsume('100', EntitlementResource.AD_ACCOUNTS, 1),
+    ).rejects.toBeInstanceOf(EntitlementLimitExceededException);
+    expect(creationsRepository.count).toHaveBeenCalledWith({
+      where: {
+        workspaceId: '100',
+        status: expect.objectContaining({ value: RESERVED_CREATION_STATUSES }),
+      },
+    });
+    expect(RESERVED_CREATION_STATUSES).toEqual([
+      'creating',
+      'created',
+      'unknown',
+    ]);
+  });
+
+  it('counts both registered accounts and reservations through the supplied transaction manager', async () => {
+    const transactionAccounts = { count: jest.fn(async () => 1) };
+    const transactionCreations = { count: jest.fn(async () => 1) };
+    const manager = {
+      getRepository: jest.fn((entity) => {
+        if (entity === AdAccount) return transactionAccounts;
+        if (entity === GoogleAdsAccountCreation) return transactionCreations;
+        return entitlementsRepository;
+      }),
+    };
+    const result = await service.check(
+      '100',
+      EntitlementResource.AD_ACCOUNTS,
+      0,
+      manager as never,
+    );
+    expect(result.currentUsage).toBe(2);
+    expect(result.projectedUsage).toBe(2);
+    expect(adAccountsRepository.count).not.toHaveBeenCalled();
+    expect(creationsRepository.count).not.toHaveBeenCalled();
   });
 
   it('allows adding a member when the projected usage equals the limit', async () => {

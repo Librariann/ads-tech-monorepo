@@ -22,6 +22,7 @@ describe('WorkspaceMemberGuard', () => {
     email: 'owner@example.com',
     displayName: 'Owner',
     sessionId: 'session-id',
+    isPlatformAdmin: false,
   };
   const workspace = {
     id: '100',

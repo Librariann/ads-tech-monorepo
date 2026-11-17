@@ -1,12 +1,14 @@
 import { ConfigService } from '@nestjs/config';
+import { ConflictException } from '@nestjs/common';
+import { GoogleAdsHttpError } from './google-ads-http.service';
 import { GoogleAdsApiService } from './google-ads-api.service';
 import { GoogleAdsHttpService } from './google-ads-http.service';
 import { GoogleAdsOAuthService } from './google-ads-oauth.service';
 
 describe('GoogleAdsApiService', () => {
+  const originalEnv = process.env;
   const configService = {
     get: jest.fn((name: string, fallback?: string) => {
-      if (name === 'GOOGLE_ADS_DEVELOPER_TOKEN') return 'developer-token';
       if (name === 'GOOGLE_ADS_API_VERSION') return 'v25';
       return fallback;
     }),
@@ -25,6 +27,71 @@ describe('GoogleAdsApiService', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     service = new GoogleAdsApiService(configService, httpService, oauthService);
+  });
+
+  afterEach(() => {
+    process.env = originalEnv;
+    jest.restoreAllMocks();
+  });
+
+  it('includes Google sandbox children in manager discovery only with local opt-in', async () => {
+    process.env = {
+      ...process.env,
+      NODE_ENV: 'development',
+      GOOGLE_ADS_ALLOW_TEST_ACCOUNTS: 'true',
+    };
+    oauthService.getAccessToken.mockResolvedValue('access-token');
+    httpService.get.mockResolvedValue({
+      resourceNames: ['customers/1234567890'],
+    });
+    httpService.postJson
+      .mockResolvedValueOnce({
+        results: [
+          {
+            customer: {
+              id: '1234567890',
+              manager: true,
+              testAccount: true,
+              status: 'CLOSED',
+            },
+          },
+        ],
+      })
+      .mockResolvedValueOnce({
+        results: [
+          {
+            customerClient: {
+              id: '9876543210',
+              manager: false,
+              testAccount: true,
+              status: 'CLOSED',
+              currencyCode: 'KRW',
+              timeZone: 'Asia/Seoul',
+              level: '1',
+            },
+          },
+        ],
+      });
+    const result = await service.listAccessibleAccounts('20', '30');
+    expect(result).toContainEqual(
+      expect.objectContaining({
+        customerId: '9876543210',
+        testAccount: true,
+        status: 'CLOSED',
+        loginCustomerId: '1234567890',
+      }),
+    );
+    expect(httpService.postJson).toHaveBeenLastCalledWith(
+      expect.any(String),
+      expect.objectContaining({
+        query: expect.stringContaining('FROM customer_client'),
+      }),
+      expect.anything(),
+    );
+    const hierarchyQuery = httpService.postJson.mock.calls[1][1] as {
+      query: string;
+    };
+    expect(hierarchyQuery.query).not.toMatch(/\bOR\b|\bWHERE\b/);
   });
 
   it('discovers direct and manager child accounts with the login customer ID', async () => {
@@ -90,9 +157,71 @@ describe('GoogleAdsApiService', () => {
       }),
       expect.objectContaining({
         Authorization: 'Bearer access-token',
-        'developer-token': 'developer-token',
         'login-customer-id': '1234567890',
       }),
     );
+    expect(httpService.get).toHaveBeenCalledWith(
+      expect.stringContaining('/customers:listAccessibleCustomers'),
+      { Authorization: 'Bearer access-token' },
+    );
+    for (const [, , headers] of httpService.postJson.mock.calls) {
+      expect(headers).not.toHaveProperty('developer-token');
+    }
+  });
+
+  const disabledAccountError = () =>
+    new GoogleAdsHttpError(403, {
+      error: {
+        details: [
+          {
+            errors: [
+              { errorCode: { authorizationError: 'CUSTOMER_NOT_ENABLED' } },
+            ],
+          },
+        ],
+      },
+    });
+
+  it('reports an actionable error when every accessible account is disabled', async () => {
+    oauthService.getAccessToken.mockResolvedValue('access-token');
+    httpService.get.mockResolvedValue({
+      resourceNames: ['customers/1234567890'],
+    });
+    httpService.postJson.mockRejectedValueOnce(disabledAccountError());
+    try {
+      await service.listAccessibleAccounts('20', '30');
+      throw new Error('Expected a disabled account error');
+    } catch (error) {
+      expect(error).toBeInstanceOf(ConflictException);
+      expect((error as ConflictException).getResponse()).toEqual(
+        expect.objectContaining({ code: 'GOOGLE_ADS_CUSTOMER_NOT_ENABLED' }),
+      );
+    }
+    expect(oauthService.markReauthorizationRequired).not.toHaveBeenCalled();
+  });
+
+  it('keeps enabled accounts available when another direct account is disabled', async () => {
+    oauthService.getAccessToken.mockResolvedValue('access-token');
+    httpService.get.mockResolvedValue({
+      resourceNames: ['customers/1234567890', 'customers/9876543210'],
+    });
+    httpService.postJson
+      .mockRejectedValueOnce(disabledAccountError())
+      .mockResolvedValueOnce({
+        results: [
+          {
+            customer: {
+              id: '9876543210',
+              descriptiveName: 'Enabled account',
+              status: 'ENABLED',
+              currencyCode: 'KRW',
+              timeZone: 'Asia/Seoul',
+            },
+          },
+        ],
+      });
+    await expect(service.listAccessibleAccounts('20', '30')).resolves.toEqual([
+      expect.objectContaining({ customerId: '9876543210', status: 'ENABLED' }),
+    ]);
   });
 });

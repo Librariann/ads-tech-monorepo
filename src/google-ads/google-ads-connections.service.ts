@@ -18,9 +18,11 @@ import {
   EntitlementResource,
 } from '../database/entities/enums';
 import { Workspace } from '../database/entities/workspace.entity';
+import { GoogleAdsAccountCreation } from '../database/entities/google-ads-account-creation.entity';
 import { EntitlementService } from '../billing/entitlement.service';
 import { RegisterGoogleAdsAccountDto } from './dto/register-google-ads-account.dto';
 import { GoogleAdsApiService } from './google-ads-api.service';
+import { isConnectableGoogleAdsAccount } from './google-ads-account-policy';
 
 @Injectable()
 export class GoogleAdsConnectionsService {
@@ -88,7 +90,7 @@ export class GoogleAdsConnectionsService {
         'Google Ads manager accounts cannot be registered as ad accounts',
       );
     }
-    if (account.status !== 'ENABLED') {
+    if (!isConnectableGoogleAdsAccount(account)) {
       throw new BadRequestException('Google Ads account is not enabled');
     }
     if (!account.currencyCode || !account.timeZone) {
@@ -126,18 +128,78 @@ export class GoogleAdsConnectionsService {
         },
       });
       if (duplicate) {
+        const previousConnection =
+          duplicate.connectionId !== connection.id
+            ? await manager.findOne(AdPlatformConnection, {
+                where: {
+                  id: duplicate.connectionId,
+                  workspaceId,
+                  platform: AdPlatform.GOOGLE_ADS,
+                },
+                lock: { mode: 'pessimistic_write' },
+              })
+            : null;
+        if (
+          previousConnection &&
+          [
+            AdPlatformConnectionStatus.REAUTH_REQUIRED,
+            AdPlatformConnectionStatus.REVOKED,
+          ].includes(previousConnection.status)
+        ) {
+          // Disconnected accounts no longer count toward usage; reactivation does.
+          if (duplicate.status === AdAccountStatus.DISCONNECTED) {
+            await this.entitlementService.assertCanConsume(
+              workspaceId,
+              EntitlementResource.AD_ACCOUNTS,
+              1,
+              manager,
+            );
+          } else {
+            await this.entitlementService.check(
+              workspaceId,
+              EntitlementResource.AD_ACCOUNTS,
+              0,
+              manager,
+            );
+          }
+          Object.assign(duplicate, {
+            connectionId: connection.id,
+            loginCustomerId: account.loginCustomerId ?? null,
+            name: account.name,
+            currency: account.currencyCode,
+            timezone: account.timeZone,
+            status: AdAccountStatus.ACTIVE,
+          });
+          return this.toAccountResponse(await manager.save(duplicate));
+        }
         throw new ConflictException({
           code: 'GOOGLE_ADS_ACCOUNT_ALREADY_REGISTERED',
           message: 'Google Ads account is already registered',
         });
       }
 
-      await this.entitlementService.assertCanConsume(
-        workspaceId,
-        EntitlementResource.AD_ACCOUNTS,
-        1,
-        manager,
-      );
+      const reservation = await manager.findOne(GoogleAdsAccountCreation, {
+        where: {
+          workspaceId,
+          customerId: account.customerId,
+          status: 'created',
+        },
+      });
+      if (reservation) {
+        await this.entitlementService.check(
+          workspaceId,
+          EntitlementResource.AD_ACCOUNTS,
+          0,
+          manager,
+        );
+      } else {
+        await this.entitlementService.assertCanConsume(
+          workspaceId,
+          EntitlementResource.AD_ACCOUNTS,
+          1,
+          manager,
+        );
+      }
 
       const created = manager.create(AdAccount, {
         workspaceId,
@@ -151,6 +213,10 @@ export class GoogleAdsConnectionsService {
         status: AdAccountStatus.ACTIVE,
       });
       const saved = await manager.save(created);
+      if (reservation) {
+        reservation.status = 'connected';
+        await manager.save(reservation);
+      }
       return this.toAccountResponse(saved);
     });
   }

@@ -96,6 +96,10 @@ export class ReportDelivery {
 @Entity({ name: 'audit_logs' })
 @Index(['workspaceId', 'createdAt'])
 @Index(['entityType', 'entityId'])
+@Index('UQ_audit_manual_subscription_request', ['requestId'], {
+  unique: true,
+  where: `"action" IN ('manual_subscription.grant', 'manual_subscription.revoke')`,
+})
 export class AuditLog {
   @PrimaryGeneratedColumn({ type: 'bigint' })
   id: string;

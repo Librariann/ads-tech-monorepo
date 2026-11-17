@@ -56,6 +56,7 @@ export enum ResetInterval {
 
 export enum PaymentProvider {
   MANUAL = 'manual',
+  PAY_REHEARSAL = 'pay_rehearsal',
   TOSS_PAYMENTS = 'toss_payments',
   STRIPE = 'stripe',
 }

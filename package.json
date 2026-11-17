@@ -18,12 +18,15 @@
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
+    "test:billing:pipeline": "node test/billing-pipeline.integration.js",
+    "test:admin:integration": "node test/admin-subscription.integration.js",
     "typeorm": "typeorm-ts-node-commonjs -d src/database/data-source.ts",
     "migration:generate": "npm run typeorm -- migration:generate",
     "migration:run": "npm run typeorm -- migration:run",
     "migration:revert": "npm run typeorm -- migration:revert",
     "migration:show": "npm run typeorm -- migration:show",
-    "seed:plans": "ts-node -r tsconfig-paths/register src/database/seeds/run-plan.seed.ts"
+    "seed:plans": "ts-node -r tsconfig-paths/register src/database/seeds/run-plan.seed.ts",
+    "admin:set": "ts-node -r tsconfig-paths/register src/admin/set-platform-admin.ts"
   },
   "dependencies": {
     "@nestjs/common": "^9.0.0",
@@ -46,6 +49,7 @@
     "pg": "^8.12.0",
     "reflect-metadata": "^0.1.13",
     "rxjs": "^7.2.0",
+    "string-width": "4.2.3",
     "typeorm": "^0.3.30"
   },
   "devDependencies": {

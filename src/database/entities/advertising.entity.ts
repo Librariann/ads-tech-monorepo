@@ -101,6 +101,9 @@ export class AdAccount {
   @Column({ name: 'external_account_id' })
   externalAccountId: string;
 
+  @Column({ name: 'login_customer_id', nullable: true })
+  loginCustomerId?: string;
+
   @Column({ length: 160 })
   name: string;
 

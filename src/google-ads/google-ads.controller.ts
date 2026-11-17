@@ -15,16 +15,24 @@ import { Response } from 'express';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { AuthenticatedUser } from '../auth/types/authenticated-user.type';
-import { WorkspaceRole } from '../database/entities/enums';
+import { EntitlementService } from '../billing/entitlement.service';
+import { EntitlementResource, WorkspaceRole } from '../database/entities/enums';
 import { CurrentWorkspace } from '../workspaces/decorators/current-workspace.decorator';
 import { WorkspaceRoles } from '../workspaces/decorators/workspace-roles.decorator';
 import { WorkspaceMemberGuard } from '../workspaces/guards/workspace-member.guard';
 import { WorkspaceRoleGuard } from '../workspaces/guards/workspace-role.guard';
 import { WorkspaceContext } from '../workspaces/types/workspace-context.type';
 import { GoogleAdsCallbackDto } from './dto/google-ads-callback.dto';
+import { GoogleAdsOnboardingQueryDto } from './dto/google-ads-onboarding-query.dto';
 import { RegisterGoogleAdsAccountDto } from './dto/register-google-ads-account.dto';
 import { GoogleAdsConnectionsService } from './google-ads-connections.service';
 import { GoogleAdsOAuthService } from './google-ads-oauth.service';
+import { GoogleAdsOnboardingService } from './google-ads-onboarding.service';
+import { GoogleAdsAccountCreationService } from './google-ads-account-creation.service';
+import {
+  CreateGoogleAdsAccountDto,
+  InvitationConsentDto,
+} from './dto/create-google-ads-account.dto';
 
 @Controller('workspaces/:workspaceId/integrations/google-ads')
 @UseGuards(JwtAuthGuard, WorkspaceMemberGuard, WorkspaceRoleGuard)
@@ -33,16 +41,63 @@ export class GoogleAdsController {
   constructor(
     private readonly oauthService: GoogleAdsOAuthService,
     private readonly connectionsService: GoogleAdsConnectionsService,
+    private readonly onboardingService: GoogleAdsOnboardingService,
+    private readonly entitlementService: EntitlementService,
+    private readonly creationService: GoogleAdsAccountCreationService,
   ) {}
 
+  @Get('account-creation')
+  accountCreationAvailability(@CurrentWorkspace() workspace: WorkspaceContext) {
+    return this.creationService.availability(workspace.workspace.id);
+  }
+
+  @Post('account-creations')
+  createAccount(
+    @CurrentUser() user: AuthenticatedUser,
+    @CurrentWorkspace() workspace: WorkspaceContext,
+    @Body() input: CreateGoogleAdsAccountDto,
+  ) {
+    return this.creationService.create(workspace.workspace.id, user.id, input);
+  }
+
+  @Post('account-creations/:id/retry-invitation')
+  retryInvitation(
+    @CurrentWorkspace() workspace: WorkspaceContext,
+    @Param('id') id: string,
+    @Body() input: InvitationConsentDto,
+  ) {
+    this.assertId(id);
+    return this.creationService.retryInvitation(
+      workspace.workspace.id,
+      id,
+      input,
+    );
+  }
+
   @Post('oauth/start')
-  startOAuth(
+  async startOAuth(
     @CurrentUser() user: AuthenticatedUser,
     @CurrentWorkspace() workspace: WorkspaceContext,
   ) {
+    await this.entitlementService.check(
+      workspace.workspace.id,
+      EntitlementResource.AD_ACCOUNTS,
+      0,
+    );
     return this.oauthService.createAuthorizationUrl(
       user.id,
       workspace.workspace.id,
+    );
+  }
+
+  @Get('onboarding')
+  getOnboarding(
+    @CurrentWorkspace() workspace: WorkspaceContext,
+    @Query() query: GoogleAdsOnboardingQueryDto,
+  ) {
+    return this.onboardingService.getOnboarding(
+      workspace.workspace.id,
+      query.connectionId,
     );
   }
 
@@ -104,7 +159,7 @@ export class GoogleAdsOAuthCallbackController {
   ) {
     try {
       const result = await this.oauthService.handleCallback(callback);
-      const path = `/workspaces/${result.workspaceId}/settings`;
+      const path = `/workspaces/${result.workspaceId}/advertising`;
       return response.redirect(
         302,
         this.frontendUrl(path, {
@@ -118,7 +173,7 @@ export class GoogleAdsOAuthCallbackController {
       );
       return response.redirect(
         302,
-        this.frontendUrl('/workspaces', {
+        this.frontendUrl('/advertising', {
           googleAds: 'connection_failed',
         }),
       );
