@@ -1,0 +1,11 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+onlyBuiltDependencies:
+  - bcrypt
+  - sharp
+  - unrs-resolver
+
+ignoredBuiltDependencies:
+  - '@nestjs/core'

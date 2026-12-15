@@ -9,7 +9,7 @@ async function main() {
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
     !['true', 'false'].includes(value)
   ) {
-    throw new Error('Usage: npm run admin:set -- user@example.com true|false');
+    throw new Error('Usage: pnpm run admin:set user@example.com true|false');
   }
 
   await dataSource.initialize();

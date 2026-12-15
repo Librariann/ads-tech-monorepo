@@ -1,55 +1,21 @@
-export type ReportMetrics = {
-  impressions: number;
-  clicks: number;
-  costMicros: string;
-  conversions: number;
-  conversionValue: number;
-  ctr: number | null;
-  averageCpc: number | null;
-  costPerConversion: number | null;
-  roas: number | null;
+import type {
+  GoogleAdsMetrics as ReportMetrics,
+  GoogleAdsDailyMetrics as ReportDaily,
+  GoogleAdsCampaignReport as ReportCampaign,
+  GoogleAdsAccountReport as ReportAccount,
+  GoogleAdsCurrencySummary as CurrencySummary,
+  GoogleAdsReport,
+} from "@ads/contracts";
+
+export type {
+  ReportMetrics,
+  ReportDaily,
+  ReportCampaign,
+  ReportAccount,
+  CurrencySummary,
+  GoogleAdsReport,
 };
 
-export type ReportDaily = ReportMetrics & { date: string };
-export type ReportCampaign = {
-  id: string;
-  name: string;
-  status: string;
-  primaryStatus: string;
-  channel: string;
-  budgetMicros: string | null;
-  budgetPeriod: string | null;
-  metrics: ReportMetrics;
-};
-export type ReportAccount = {
-  accountId: string;
-  customerId: string;
-  name: string;
-  currency: string;
-  timeZone: string;
-  testAccount: boolean | null;
-  status: "ok" | "error";
-  fetchedAt: string | null;
-  error: { code: string; message: string } | null;
-  campaigns: ReportCampaign[];
-  daily: ReportDaily[];
-  totals: ReportMetrics | null;
-};
-export type CurrencySummary = {
-  currency: string;
-  accountIds: string[];
-  totals: ReportMetrics;
-  daily: ReportDaily[];
-};
-export type GoogleAdsReport = {
-  workspaceId: string;
-  dateFrom: string;
-  dateTo: string;
-  fetchedAt: string;
-  status: "ok" | "partial" | "error" | "no_accounts";
-  accounts: ReportAccount[];
-  summaries: CurrencySummary[];
-};
 export type DateRange = { dateFrom: string; dateTo: string };
 export type CampaignRow = ReportCampaign & { account: ReportAccount };
 export type CampaignSort =

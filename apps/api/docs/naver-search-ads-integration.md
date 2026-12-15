@@ -38,9 +38,9 @@ Campaign listing uses cursor pagination (100 per page), includes paused and zero
 ## Verification
 
 ```sh
-npx jest --runInBand naver-ads
+pnpm exec jest --runInBand naver-ads
 node test/naver-ads-connections.integration.js
-npx tsc --noEmit --incremental false
+pnpm exec tsc --noEmit --incremental false
 ```
 
 The PostgreSQL test requires a localhost database, creates isolated fixture users/workspaces, and cleans up only those fixtures. It replaces NAVER with an offline read-only fixture: it does not verify live provider credentials or advertising delivery.
@@ -86,7 +86,7 @@ Additional verification:
 
 ```sh
 node test/naver-ads-management.integration.js
-npx jest --runInBand naver-ads-management naver-ads-operation-schema
+pnpm exec jest --runInBand naver-ads-management naver-ads-operation-schema
 ```
 
 The PostgreSQL fixture uses a provider double and verifies dispatch/idempotency, conflicts, roles, tenant isolation, unresolved uniqueness, and stale recovery. It does not create real NAVER resources.

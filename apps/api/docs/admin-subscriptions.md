@@ -7,7 +7,7 @@ After the schema change is applied, promote an existing account from a trusted
 shell on the backend host:
 
 ```bash
-npm run admin:set -- operator@example.com true
+pnpm run admin:set operator@example.com true
 ```
 
 Use `false` to remove the privilege. The guard reads the user from the DB on

@@ -1,0 +1,12 @@
+{
+  "name": "@ads/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "4.9.5"
+  }
+}

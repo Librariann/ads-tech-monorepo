@@ -4,12 +4,11 @@ NestJS API using PostgreSQL, TypeORM, JWT, Redis-backed sessions, and OAuth2.
 
 ## Local setup
 
+Follow the [workspace setup](../../README.md) first. Run these commands from
+`apps/api` to work on the API alone.
+
 ```bash
-npm install
-cp .env.example .env.dev
-docker compose up -d
-npm run migration:run
-npm run start:dev
+pnpm dev
 ```
 
 The API listens on `http://localhost:8000` by default. OAuth callbacks create a
@@ -54,32 +53,23 @@ Logging out removes the Redis session and immediately revokes its access token.
 ## Verification
 
 ```bash
-npm run build
-npm run lint
-NODE_ENV=dev npm run test:e2e -- --runInBand
+pnpm build
+pnpm lint
+pnpm test
+NODE_ENV=dev pnpm run test:e2e --runInBand
 ```
-
-TypeORM schema synchronization is disabled in every environment. Database
-changes are applied only through committed migrations.
 
 ## Database migrations
 
-Schema synchronization is disabled in every environment. Apply committed
-migrations before starting the API:
+Use a disposable development database for the server and end-to-end tests.
+The NestJS runtime in `src/app.module.ts` enables schema synchronization.
+The TypeORM CLI in `src/database/data-source.ts` disables synchronization.
+The migration history assumes existing base tables. Review the target database
+and pending changes before running a migration.
 
 ```bash
-npm run migration:show
-npm run migration:run
-```
-
-Create a migration after changing entity metadata:
-
-```bash
-npm run migration:generate -- src/database/migrations/DescribeChange
-```
-
-Revert only the latest migration:
-
-```bash
-npm run migration:revert
+pnpm run migration:show
+pnpm run migration:generate src/database/migrations/DescribeChange
+pnpm run migration:run
+pnpm run migration:revert
 ```

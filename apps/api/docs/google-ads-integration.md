@@ -298,7 +298,7 @@ Google이 테스트 계정을 `CLOSED`/`CANCELED`로 표시할 수 있으므로 
 4. 백엔드를 실행한다.
 
 ```bash
-npm run start:dev
+pnpm dev
 ```
 
 5. 프론트 서버를 실행하고 홈의 새 광고 시작하기 또는 Workspace 결제 화면의 광고계정 등록하기를 연다. 백엔드 `FRONTEND_URL`은 실행 중인 프론트 주소와 같아야 한다.
@@ -357,9 +357,9 @@ npm run start:dev
 ## 7. 테스트와 빌드
 
 ```bash
-npm test -- --runInBand src/google-ads
-npm test -- --runInBand
-npm run build
+pnpm test src/google-ads
+pnpm test
+pnpm build
 node test/google-ads-campaign-concurrency.integration.js
 ```
 

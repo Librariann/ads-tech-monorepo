@@ -27,7 +27,7 @@ No Meta credentials or running backend are required for focused mock tests:
 
 ```sh
 node --test test/meta-integration.test.mjs test/meta-ui.test.mjs
-npx tsc --noEmit --incremental false --pretty false
+pnpm exec tsc --noEmit --incremental false --pretty false
 ```
 
 The frontend does not change the running development server or build into its `.next` directory. Production build verification can run separately in an isolated copy.

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "api#build": {
+      "dependsOn": ["^typecheck"],
+      "outputs": ["dist/**"]
+    },
+    "web#build": {
+      "dependsOn": ["^typecheck"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "env": ["SITE_*", "AUTH_API_URL"],
+      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**"]
+    },
+    "api#dev": {
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": [
+        "PORT", "API_BASE_URL", "FRONTEND_URL", "DB_*", "REDIS_URL",
+        "JWT_*", "REFRESH_TOKEN_*", "OAUTH_*", "PAY_REHEARSAL_ENABLED",
+        "GOOGLE_*", "META_*", "NAVER_*", "KAKAO_*"
+      ]
+    },
+    "web#dev": {
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": ["PORT", "SITE_*", "AUTH_API_URL"]
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"]
+    },
+    "lint": {
+      "dependsOn": ["^typecheck"]
+    },
+    "test": {
+      "cache": false,
+      "dependsOn": ["^typecheck"],
+      "passThroughEnv": ["PUBLIC_SITE_TEST_URL"]
+    }
+  }
+}

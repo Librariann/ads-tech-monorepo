@@ -1,8 +1,4 @@
-import {
-  ConflictException,
-  ForbiddenException,
-  NotFoundException,
-} from '@nestjs/common';
+import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { AsyncLocalStorage } from 'async_hooks';
 import { FindOperator } from 'typeorm';
 import { AdAccount } from '../database/entities/advertising.entity';
@@ -541,12 +537,10 @@ describe('durable managed Google Ads bindings and updates', () => {
 
   it('rejects format drift on the fresh pre-write read', async () => {
     const input = await inputFor();
-    provider.details
-      .mockResolvedValueOnce({ ...live })
-      .mockResolvedValueOnce({
-        ...live,
-        readonlyReason: 'Mixed keyword types',
-      });
+    provider.details.mockResolvedValueOnce({ ...live }).mockResolvedValueOnce({
+      ...live,
+      readonlyReason: 'Mixed keyword types',
+    });
     expect(
       await service.update('1', '2', creationRequestId, input),
     ).toMatchObject({

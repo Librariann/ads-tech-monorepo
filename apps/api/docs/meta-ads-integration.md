@@ -129,7 +129,7 @@ do not establish that a live Meta account has been connected. Live connection an
 comparison against Meta Ads Manager must be completed with the real app.
 
 ```sh
-npx jest --runInBand src/meta-ads
+pnpm exec jest --runInBand src/meta-ads
 node test/meta-ads-connections.integration.js
 node test/meta-ads-state.integration.js
 ```
