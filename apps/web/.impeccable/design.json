@@ -1,0 +1,894 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T04:03:28Z",
+  "title": "Design System: GrowdoAds",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "기본 주황",
+        "canonical": "oklch(0.67 0.19 42)",
+        "tonalRamp": [
+          "oklch(15% 0.0475 42.00)",
+          "oklch(26% 0.0912 42.00)",
+          "oklch(38% 0.1368 42.00)",
+          "oklch(49% 0.1786 42.00)",
+          "oklch(61% 0.1900 42.00)",
+          "oklch(72% 0.1577 42.00)",
+          "oklch(84% 0.0931 42.00)",
+          "oklch(95% 0.0323 42.00)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "기본 바탕",
+        "canonical": "oklch(0.982 0.008 70)",
+        "tonalRamp": [
+          "oklch(15% 0.0020 70.00)",
+          "oklch(26% 0.0038 70.00)",
+          "oklch(38% 0.0058 70.00)",
+          "oklch(49% 0.0075 70.00)",
+          "oklch(61% 0.0080 70.00)",
+          "oklch(72% 0.0066 70.00)",
+          "oklch(84% 0.0039 70.00)",
+          "oklch(95% 0.0014 70.00)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "기본 글자",
+        "canonical": "oklch(0.245 0.025 255)",
+        "tonalRamp": [
+          "oklch(15% 0.0063 255.00)",
+          "oklch(26% 0.0120 255.00)",
+          "oklch(38% 0.0180 255.00)",
+          "oklch(49% 0.0235 255.00)",
+          "oklch(61% 0.0250 255.00)",
+          "oklch(72% 0.0208 255.00)",
+          "oklch(84% 0.0123 255.00)",
+          "oklch(95% 0.0043 255.00)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "기본 카드",
+        "canonical": "oklch(0.993 0.005 78)",
+        "tonalRamp": [
+          "oklch(15% 0.0013 78.00)",
+          "oklch(26% 0.0024 78.00)",
+          "oklch(38% 0.0036 78.00)",
+          "oklch(49% 0.0047 78.00)",
+          "oklch(61% 0.0050 78.00)",
+          "oklch(72% 0.0042 78.00)",
+          "oklch(84% 0.0024 78.00)",
+          "oklch(95% 0.0009 78.00)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "기본 경계선",
+        "canonical": "oklch(0.9 0.018 68)",
+        "tonalRamp": [
+          "oklch(15% 0.0045 68.00)",
+          "oklch(26% 0.0086 68.00)",
+          "oklch(38% 0.0130 68.00)",
+          "oklch(49% 0.0169 68.00)",
+          "oklch(61% 0.0180 68.00)",
+          "oklch(72% 0.0149 68.00)",
+          "oklch(84% 0.0088 68.00)",
+          "oklch(95% 0.0031 68.00)"
+        ]
+      },
+      "public-action": {
+        "role": "primary",
+        "displayName": "짙은 초록",
+        "canonical": "#176a4b",
+        "tonalRamp": [
+          "oklch(15% 0.0231 162.97)",
+          "oklch(26% 0.0443 162.97)",
+          "oklch(38% 0.0664 162.97)",
+          "oklch(49% 0.0867 162.97)",
+          "oklch(61% 0.0923 162.97)",
+          "oklch(72% 0.0766 162.97)",
+          "oklch(84% 0.0452 162.97)",
+          "oklch(95% 0.0157 162.97)"
+        ]
+      },
+      "public-action-hover": {
+        "role": "primary",
+        "displayName": "계정 연결 호버",
+        "canonical": "#105438",
+        "tonalRamp": [
+          "oklch(15% 0.0203 160.65)",
+          "oklch(26% 0.0390 160.65)",
+          "oklch(38% 0.0584 160.65)",
+          "oklch(49% 0.0763 160.65)",
+          "oklch(61% 0.0812 160.65)",
+          "oklch(72% 0.0674 160.65)",
+          "oklch(84% 0.0398 160.65)",
+          "oklch(95% 0.0138 160.65)"
+        ]
+      },
+      "public-on-action": {
+        "role": "neutral",
+        "displayName": "계정 연결 글자",
+        "canonical": "#f6faf7",
+        "tonalRamp": [
+          "oklch(15% 0.0014 153.78)",
+          "oklch(26% 0.0028 153.78)",
+          "oklch(38% 0.0042 153.78)",
+          "oklch(49% 0.0054 153.78)",
+          "oklch(61% 0.0058 153.78)",
+          "oklch(72% 0.0048 153.78)",
+          "oklch(84% 0.0028 153.78)",
+          "oklch(95% 0.0010 153.78)"
+        ]
+      },
+      "public-paper": {
+        "role": "neutral",
+        "displayName": "회녹색 바탕",
+        "canonical": "#f8faf9",
+        "tonalRamp": [
+          "oklch(15% 0.0006 165.08)",
+          "oklch(26% 0.0012 165.08)",
+          "oklch(38% 0.0018 165.08)",
+          "oklch(49% 0.0023 165.08)",
+          "oklch(61% 0.0025 165.08)",
+          "oklch(72% 0.0021 165.08)",
+          "oklch(84% 0.0012 165.08)",
+          "oklch(95% 0.0004 165.08)"
+        ]
+      },
+      "public-ink": {
+        "role": "neutral",
+        "displayName": "공개 페이지 제목",
+        "canonical": "#202b27",
+        "tonalRamp": [
+          "oklch(15% 0.0042 170.85)",
+          "oklch(26% 0.0081 170.85)",
+          "oklch(38% 0.0122 170.85)",
+          "oklch(49% 0.0159 170.85)",
+          "oklch(61% 0.0169 170.85)",
+          "oklch(72% 0.0140 170.85)",
+          "oklch(84% 0.0083 170.85)",
+          "oklch(95% 0.0029 170.85)"
+        ]
+      },
+      "public-copy": {
+        "role": "neutral",
+        "displayName": "공개 페이지 본문",
+        "canonical": "#56635c",
+        "tonalRamp": [
+          "oklch(15% 0.0049 162.15)",
+          "oklch(26% 0.0093 162.15)",
+          "oklch(38% 0.0140 162.15)",
+          "oklch(49% 0.0183 162.15)",
+          "oklch(61% 0.0194 162.15)",
+          "oklch(72% 0.0161 162.15)",
+          "oklch(84% 0.0095 162.15)",
+          "oklch(95% 0.0033 162.15)"
+        ]
+      },
+      "public-rule": {
+        "role": "neutral",
+        "displayName": "공개 페이지 구분선",
+        "canonical": "#dce4df",
+        "tonalRamp": [
+          "oklch(15% 0.0027 158.83)",
+          "oklch(26% 0.0052 158.83)",
+          "oklch(38% 0.0078 158.83)",
+          "oklch(49% 0.0102 158.83)",
+          "oklch(61% 0.0109 158.83)",
+          "oklch(72% 0.0090 158.83)",
+          "oklch(84% 0.0053 158.83)",
+          "oklch(95% 0.0018 158.83)"
+        ]
+      },
+      "workspace-paper": {
+        "role": "neutral",
+        "displayName": "따뜻한 미색",
+        "canonical": "#faf8f5",
+        "tonalRamp": [
+          "oklch(15% 0.0011 78.30)",
+          "oklch(26% 0.0022 78.30)",
+          "oklch(38% 0.0033 78.30)",
+          "oklch(49% 0.0042 78.30)",
+          "oklch(61% 0.0045 78.30)",
+          "oklch(72% 0.0038 78.30)",
+          "oklch(84% 0.0022 78.30)",
+          "oklch(95% 0.0008 78.30)"
+        ]
+      },
+      "workspace-ink": {
+        "role": "neutral",
+        "displayName": "잉크 남색",
+        "canonical": "#18212f",
+        "tonalRamp": [
+          "oklch(15% 0.0075 259.06)",
+          "oklch(26% 0.0143 259.06)",
+          "oklch(38% 0.0215 259.06)",
+          "oklch(49% 0.0281 259.06)",
+          "oklch(61% 0.0299 259.06)",
+          "oklch(72% 0.0248 259.06)",
+          "oklch(84% 0.0146 259.06)",
+          "oklch(95% 0.0051 259.06)"
+        ]
+      },
+      "workspace-muted": {
+        "role": "neutral",
+        "displayName": "기본 메뉴 글자",
+        "canonical": "#657080",
+        "tonalRamp": [
+          "oklch(15% 0.0071 257.67)",
+          "oklch(26% 0.0136 257.67)",
+          "oklch(38% 0.0204 257.67)",
+          "oklch(49% 0.0267 257.67)",
+          "oklch(61% 0.0284 257.67)",
+          "oklch(72% 0.0236 257.67)",
+          "oklch(84% 0.0139 257.67)",
+          "oklch(95% 0.0048 257.67)"
+        ]
+      },
+      "workspace-rule": {
+        "role": "neutral",
+        "displayName": "홈 구분선",
+        "canonical": "#e9e2da",
+        "tonalRamp": [
+          "oklch(15% 0.0033 71.32)",
+          "oklch(26% 0.0063 71.32)",
+          "oklch(38% 0.0095 71.32)",
+          "oklch(49% 0.0124 71.32)",
+          "oklch(61% 0.0132 71.32)",
+          "oklch(72% 0.0110 71.32)",
+          "oklch(84% 0.0065 71.32)",
+          "oklch(95% 0.0022 71.32)"
+        ]
+      },
+      "campaign-action": {
+        "role": "primary",
+        "displayName": "귤빛 주황",
+        "canonical": "#f26b3a",
+        "tonalRamp": [
+          "oklch(15% 0.0445 39.52)",
+          "oklch(26% 0.0855 39.52)",
+          "oklch(38% 0.1282 39.52)",
+          "oklch(49% 0.1674 39.52)",
+          "oklch(61% 0.1780 39.52)",
+          "oklch(72% 0.1478 39.52)",
+          "oklch(84% 0.0872 39.52)",
+          "oklch(95% 0.0303 39.52)"
+        ]
+      },
+      "campaign-hover": {
+        "role": "primary",
+        "displayName": "캠페인 만들기 호버",
+        "canonical": "#df582b",
+        "tonalRamp": [
+          "oklch(15% 0.0446 37.97)",
+          "oklch(26% 0.0857 37.97)",
+          "oklch(38% 0.1285 37.97)",
+          "oklch(49% 0.1678 37.97)",
+          "oklch(61% 0.1785 37.97)",
+          "oklch(72% 0.1481 37.97)",
+          "oklch(84% 0.0875 37.97)",
+          "oklch(95% 0.0303 37.97)"
+        ]
+      },
+      "campaign-on-action": {
+        "role": "neutral",
+        "displayName": "캠페인 버튼 글자",
+        "canonical": "#fff8f2",
+        "tonalRamp": [
+          "oklch(15% 0.0027 63.36)",
+          "oklch(26% 0.0053 63.36)",
+          "oklch(38% 0.0079 63.36)",
+          "oklch(49% 0.0103 63.36)",
+          "oklch(61% 0.0110 63.36)",
+          "oklch(72% 0.0091 63.36)",
+          "oklch(84% 0.0054 63.36)",
+          "oklch(95% 0.0019 63.36)"
+        ]
+      },
+      "campaign-focus": {
+        "role": "primary",
+        "displayName": "입력란 포커스",
+        "canonical": "#c04b24",
+        "tonalRamp": [
+          "oklch(15% 0.0398 37.99)",
+          "oklch(26% 0.0764 37.99)",
+          "oklch(38% 0.1146 37.99)",
+          "oklch(49% 0.1496 37.99)",
+          "oklch(61% 0.1591 37.99)",
+          "oklch(72% 0.1321 37.99)",
+          "oklch(84% 0.0780 37.99)",
+          "oklch(95% 0.0271 37.99)"
+        ]
+      },
+      "nav-selected": {
+        "role": "primary",
+        "displayName": "현재 메뉴 바탕",
+        "canonical": "#feeae2",
+        "tonalRamp": [
+          "oklch(15% 0.0061 43.18)",
+          "oklch(26% 0.0117 43.18)",
+          "oklch(38% 0.0176 43.18)",
+          "oklch(49% 0.0229 43.18)",
+          "oklch(61% 0.0244 43.18)",
+          "oklch(72% 0.0203 43.18)",
+          "oklch(84% 0.0120 43.18)",
+          "oklch(95% 0.0041 43.18)"
+        ]
+      },
+      "nav-active-ink": {
+        "role": "primary",
+        "displayName": "현재 메뉴 글자",
+        "canonical": "#b43c18",
+        "tonalRamp": [
+          "oklch(15% 0.0406 36.27)",
+          "oklch(26% 0.0779 36.27)",
+          "oklch(38% 0.1168 36.27)",
+          "oklch(49% 0.1525 36.27)",
+          "oklch(61% 0.1623 36.27)",
+          "oklch(72% 0.1347 36.27)",
+          "oklch(84% 0.0795 36.27)",
+          "oklch(95% 0.0276 36.27)"
+        ]
+      },
+      "performance-number": {
+        "role": "secondary",
+        "displayName": "살구색 수치",
+        "canonical": "#ff9b72",
+        "tonalRamp": [
+          "oklch(15% 0.0331 42.80)",
+          "oklch(26% 0.0635 42.80)",
+          "oklch(38% 0.0952 42.80)",
+          "oklch(49% 0.1243 42.80)",
+          "oklch(61% 0.1322 42.80)",
+          "oklch(72% 0.1097 42.80)",
+          "oklch(84% 0.0648 42.80)",
+          "oklch(95% 0.0225 42.80)"
+        ]
+      },
+      "performance-ink": {
+        "role": "neutral",
+        "displayName": "성과 요약 글자",
+        "canonical": "#fffaf4",
+        "tonalRamp": [
+          "oklch(15% 0.0024 72.66)",
+          "oklch(26% 0.0046 72.66)",
+          "oklch(38% 0.0069 72.66)",
+          "oklch(49% 0.0090 72.66)",
+          "oklch(61% 0.0096 72.66)",
+          "oklch(72% 0.0079 72.66)",
+          "oklch(84% 0.0047 72.66)",
+          "oklch(95% 0.0016 72.66)"
+        ]
+      },
+      "report-surface": {
+        "role": "neutral",
+        "displayName": "필터 바탕",
+        "canonical": "#fdfefd",
+        "tonalRamp": [
+          "oklch(15% 0.0004 145.56)",
+          "oklch(26% 0.0008 145.56)",
+          "oklch(38% 0.0012 145.56)",
+          "oklch(49% 0.0016 145.56)",
+          "oklch(61% 0.0017 145.56)",
+          "oklch(72% 0.0014 145.56)",
+          "oklch(84% 0.0008 145.56)",
+          "oklch(95% 0.0003 145.56)"
+        ]
+      },
+      "report-ink": {
+        "role": "neutral",
+        "displayName": "리포트 본문",
+        "canonical": "#202b26",
+        "tonalRamp": [
+          "oklch(15% 0.0044 165.66)",
+          "oklch(26% 0.0085 165.66)",
+          "oklch(38% 0.0128 165.66)",
+          "oklch(49% 0.0167 165.66)",
+          "oklch(61% 0.0178 165.66)",
+          "oklch(72% 0.0148 165.66)",
+          "oklch(84% 0.0087 165.66)",
+          "oklch(95% 0.0030 165.66)"
+        ]
+      },
+      "report-muted": {
+        "role": "neutral",
+        "displayName": "리포트 보조 글자",
+        "canonical": "#5c6863",
+        "tonalRamp": [
+          "oklch(15% 0.0042 168.71)",
+          "oklch(26% 0.0080 168.71)",
+          "oklch(38% 0.0120 168.71)",
+          "oklch(49% 0.0156 168.71)",
+          "oklch(61% 0.0166 168.71)",
+          "oklch(72% 0.0138 168.71)",
+          "oklch(84% 0.0081 168.71)",
+          "oklch(95% 0.0028 168.71)"
+        ]
+      },
+      "report-line": {
+        "role": "neutral",
+        "displayName": "리포트 구분선",
+        "canonical": "#dce2df",
+        "tonalRamp": [
+          "oklch(15% 0.0019 164.92)",
+          "oklch(26% 0.0036 164.92)",
+          "oklch(38% 0.0055 164.92)",
+          "oklch(49% 0.0071 164.92)",
+          "oklch(61% 0.0076 164.92)",
+          "oklch(72% 0.0063 164.92)",
+          "oklch(84% 0.0037 164.92)",
+          "oklch(95% 0.0013 164.92)"
+        ]
+      },
+      "report-enabled": {
+        "role": "secondary",
+        "displayName": "사용 설정 바탕",
+        "canonical": "#e2f1e8",
+        "tonalRamp": [
+          "oklch(15% 0.0050 159.74)",
+          "oklch(26% 0.0095 159.74)",
+          "oklch(38% 0.0143 159.74)",
+          "oklch(49% 0.0187 159.74)",
+          "oklch(61% 0.0199 159.74)",
+          "oklch(72% 0.0165 159.74)",
+          "oklch(84% 0.0097 159.74)",
+          "oklch(95% 0.0034 159.74)"
+        ]
+      },
+      "report-enabled-ink": {
+        "role": "secondary",
+        "displayName": "사용 설정 글자",
+        "canonical": "#1b6549",
+        "tonalRamp": [
+          "oklch(15% 0.0213 163.57)",
+          "oklch(26% 0.0410 163.57)",
+          "oklch(38% 0.0615 163.57)",
+          "oklch(49% 0.0803 163.57)",
+          "oklch(61% 0.0854 163.57)",
+          "oklch(72% 0.0709 163.57)",
+          "oklch(84% 0.0418 163.57)",
+          "oklch(95% 0.0145 163.57)"
+        ]
+      },
+      "error-ink": {
+        "role": "secondary",
+        "displayName": "입력 오류",
+        "canonical": "#a23428",
+        "tonalRamp": [
+          "oklch(15% 0.0369 29.62)",
+          "oklch(26% 0.0708 29.62)",
+          "oklch(38% 0.1062 29.62)",
+          "oklch(49% 0.1386 29.62)",
+          "oklch(61% 0.1474 29.62)",
+          "oklch(72% 0.1224 29.62)",
+          "oklch(84% 0.0722 29.62)",
+          "oklch(95% 0.0251 29.62)"
+        ]
+      },
+      "report-paper": {
+        "role": "neutral",
+        "displayName": "리포트 페이지 바탕",
+        "canonical": "#f8faf8",
+        "tonalRamp": [
+          "oklch(15% 0.0008 145.55)",
+          "oklch(26% 0.0016 145.55)",
+          "oklch(38% 0.0024 145.55)",
+          "oklch(49% 0.0032 145.55)",
+          "oklch(61% 0.0034 145.55)",
+          "oklch(72% 0.0028 145.55)",
+          "oklch(84% 0.0017 145.55)",
+          "oklch(95% 0.0006 145.55)"
+        ]
+      },
+      "form-hover": {
+        "role": "neutral",
+        "displayName": "폼 보조 버튼 호버",
+        "canonical": "#f3eee8",
+        "tonalRamp": [
+          "oklch(15% 0.0024 72.66)",
+          "oklch(26% 0.0046 72.66)",
+          "oklch(38% 0.0070 72.66)",
+          "oklch(49% 0.0091 72.66)",
+          "oklch(61% 0.0097 72.66)",
+          "oklch(72% 0.0080 72.66)",
+          "oklch(84% 0.0047 72.66)",
+          "oklch(95% 0.0016 72.66)"
+        ]
+      },
+      "public-login-hover": {
+        "role": "neutral",
+        "displayName": "로그인 호버",
+        "canonical": "#e9f2ec",
+        "tonalRamp": [
+          "oklch(15% 0.0031 157.00)",
+          "oklch(26% 0.0060 157.00)",
+          "oklch(38% 0.0089 157.00)",
+          "oklch(49% 0.0117 157.00)",
+          "oklch(61% 0.0124 157.00)",
+          "oklch(72% 0.0103 157.00)",
+          "oklch(84% 0.0061 157.00)",
+          "oklch(95% 0.0021 157.00)"
+        ]
+      },
+      "workspace-field": {
+        "role": "neutral",
+        "displayName": "입력란 바탕",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.00)",
+          "oklch(26% 0.0000 0.00)",
+          "oklch(38% 0.0000 0.00)",
+          "oklch(49% 0.0000 0.00)",
+          "oklch(61% 0.0000 0.00)",
+          "oklch(72% 0.0000 0.00)",
+          "oklch(84% 0.0000 0.00)",
+          "oklch(95% 0.0000 0.00)"
+        ]
+      },
+      "workspace-disabled": {
+        "role": "neutral",
+        "displayName": "비활성 입력란",
+        "canonical": "#e9ecef",
+        "tonalRamp": [
+          "oklch(15% 0.0013 247.88)",
+          "oklch(26% 0.0025 247.88)",
+          "oklch(38% 0.0037 247.88)",
+          "oklch(49% 0.0049 247.88)",
+          "oklch(61% 0.0052 247.88)",
+          "oklch(72% 0.0043 247.88)",
+          "oklch(84% 0.0025 247.88)",
+          "oklch(95% 0.0009 247.88)"
+        ]
+      },
+      "workspace-disabled-ink": {
+        "role": "neutral",
+        "displayName": "비활성 입력값",
+        "canonical": "#8a929e",
+        "tonalRamp": [
+          "oklch(15% 0.0050 258.37)",
+          "oklch(26% 0.0097 258.37)",
+          "oklch(38% 0.0145 258.37)",
+          "oklch(49% 0.0189 258.37)",
+          "oklch(61% 0.0201 258.37)",
+          "oklch(72% 0.0167 258.37)",
+          "oklch(84% 0.0099 258.37)",
+          "oklch(95% 0.0034 258.37)"
+        ]
+      },
+      "nav-hover": {
+        "role": "neutral",
+        "displayName": "다른 메뉴 호버",
+        "canonical": "#f4efe9",
+        "tonalRamp": [
+          "oklch(15% 0.0024 72.66)",
+          "oklch(26% 0.0046 72.66)",
+          "oklch(38% 0.0070 72.66)",
+          "oklch(49% 0.0091 72.66)",
+          "oklch(61% 0.0097 72.66)",
+          "oklch(72% 0.0080 72.66)",
+          "oklch(84% 0.0047 72.66)",
+          "oklch(95% 0.0016 72.66)"
+        ]
+      },
+      "report-status": {
+        "role": "neutral",
+        "displayName": "기본 상태 바탕",
+        "canonical": "#edf1ee",
+        "tonalRamp": [
+          "oklch(15% 0.0015 153.77)",
+          "oklch(26% 0.0028 153.77)",
+          "oklch(38% 0.0042 153.77)",
+          "oklch(49% 0.0055 153.77)",
+          "oklch(61% 0.0058 153.77)",
+          "oklch(72% 0.0048 153.77)",
+          "oklch(84% 0.0028 153.77)",
+          "oklch(95% 0.0010 153.77)"
+        ]
+      },
+      "report-status-ink": {
+        "role": "neutral",
+        "displayName": "기본 상태 글자",
+        "canonical": "#4f5d54",
+        "tonalRamp": [
+          "oklch(15% 0.0056 157.22)",
+          "oklch(26% 0.0108 157.22)",
+          "oklch(38% 0.0162 157.22)",
+          "oklch(49% 0.0212 157.22)",
+          "oklch(61% 0.0226 157.22)",
+          "oklch(72% 0.0187 157.22)",
+          "oklch(84% 0.0111 157.22)",
+          "oklch(95% 0.0038 157.22)"
+        ]
+      },
+      "report-hover": {
+        "role": "neutral",
+        "displayName": "새로고침 호버",
+        "canonical": "#eaf1ec",
+        "tonalRamp": [
+          "oklch(15% 0.0025 155.09)",
+          "oklch(26% 0.0048 155.09)",
+          "oklch(38% 0.0072 155.09)",
+          "oklch(49% 0.0094 155.09)",
+          "oklch(61% 0.0100 155.09)",
+          "oklch(72% 0.0083 155.09)",
+          "oklch(84% 0.0049 155.09)",
+          "oklch(95% 0.0017 155.09)"
+        ]
+      },
+      "report-bar": {
+        "role": "secondary",
+        "displayName": "리포트 막대",
+        "canonical": "#247d5d",
+        "tonalRamp": [
+          "oklch(15% 0.0244 164.80)",
+          "oklch(26% 0.0468 164.80)",
+          "oklch(38% 0.0702 164.80)",
+          "oklch(49% 0.0917 164.80)",
+          "oklch(61% 0.0976 164.80)",
+          "oklch(72% 0.0810 164.80)",
+          "oklch(84% 0.0478 164.80)",
+          "oklch(95% 0.0166 164.80)"
+        ]
+      },
+      "report-bar-hover": {
+        "role": "tertiary",
+        "displayName": "선택한 막대",
+        "canonical": "#b84e2d",
+        "tonalRamp": [
+          "oklch(15% 0.0364 37.61)",
+          "oklch(26% 0.0698 37.61)",
+          "oklch(38% 0.1047 37.61)",
+          "oklch(49% 0.1367 37.61)",
+          "oklch(61% 0.1455 37.61)",
+          "oklch(72% 0.1207 37.61)",
+          "oklch(84% 0.0713 37.61)",
+          "oklch(95% 0.0247 37.61)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "서비스명",
+        "purpose": "공개 첫 화면의 GrowdoAds 제목"
+      },
+      "headline": {
+        "displayName": "홈 제목",
+        "purpose": "대시보드에서 사용자를 맞는 첫 문장"
+      },
+      "title": {
+        "displayName": "섹션 제목",
+        "purpose": "공개 페이지의 왼쪽 섹션 제목"
+      },
+      "lead": {
+        "displayName": "서비스 소개",
+        "purpose": "공개 페이지 제목 아래의 핵심 설명"
+      },
+      "description": {
+        "displayName": "소개 본문",
+        "purpose": "공개 페이지의 긴 설명"
+      },
+      "body": {
+        "displayName": "기본 본문",
+        "purpose": "전체 기본 글자와 캠페인 입력값"
+      },
+      "public-label": {
+        "displayName": "공개 페이지 버튼",
+        "purpose": "계정 연결과 로그인 링크"
+      },
+      "label": {
+        "displayName": "필드 이름",
+        "purpose": "캠페인 입력란의 제목과 제출 버튼"
+      },
+      "navigation": {
+        "displayName": "왼쪽 메뉴",
+        "purpose": "데스크톱 대시보드의 주요 메뉴"
+      },
+      "campaign-link": {
+        "displayName": "캠페인 만들기",
+        "purpose": "대시보드에서 캠페인 작성 화면으로 이동하는 링크"
+      },
+      "performance": {
+        "displayName": "클릭 수 요약",
+        "purpose": "홈 성과 카드의 큰 문장과 숫자"
+      },
+      "report-value": {
+        "displayName": "상세 성과",
+        "purpose": "기간 성과의 지표별 수치"
+      },
+      "report-cell": {
+        "displayName": "표 본문",
+        "purpose": "상세 리포트의 캠페인과 지표"
+      },
+      "report-status": {
+        "displayName": "상태 표시",
+        "purpose": "캠페인 상태를 표시하는 작은 표식"
+      }
+    },
+    "shadows": [
+      {
+        "name": "campaign-link",
+        "value": "0 8px 24px rgba(192, 69, 27, 0.18)",
+        "purpose": "홈에서 작성 화면으로 이동하는 링크"
+      }
+    ],
+    "motion": [
+      {
+        "name": "public-links",
+        "value": "color 0.16s, background-color 0.16s",
+        "purpose": "공개 페이지의 링크와 버튼"
+      },
+      {
+        "name": "campaign-link",
+        "value": "transform 200ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "홈 캠페인 작성 링크의 2px 상승"
+      },
+      {
+        "name": "dashboard-reveal",
+        "value": "dashboard-reveal 560ms cubic-bezier(0.16, 1, 0.3, 1) both",
+        "purpose": "홈 섹션이 12px 아래에서 나타나는 효과"
+      },
+      {
+        "name": "dashboard-delay-1",
+        "value": "90ms",
+        "purpose": "홈 첫 번째 지연"
+      },
+      {
+        "name": "dashboard-delay-2",
+        "value": "170ms",
+        "purpose": "홈 두 번째 지연"
+      },
+      {
+        "name": "dashboard-delay-3",
+        "value": "240ms",
+        "purpose": "홈 세 번째 지연"
+      },
+      {
+        "name": "loading-pulse",
+        "value": "loading-pulse 1.8s ease-in-out infinite",
+        "purpose": "홈 로딩 자리표시의 불투명도 변화"
+      },
+      {
+        "name": "loading-spin",
+        "value": "loading-spin 1s linear infinite",
+        "purpose": "홈 로딩 아이콘 회전"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "report-max",
+        "value": "480px"
+      },
+      {
+        "name": "public-and-meta-max",
+        "value": "640px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "public-tablet-max",
+        "value": "850px"
+      },
+      {
+        "name": "report-tablet-max",
+        "value": "900px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "public-wide-min",
+        "value": "1500px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "계정 연결 시작하기",
+      "kind": "button",
+      "refersTo": "button-connect",
+      "description": "공개 첫 화면에서 계정 연결을 시작하는 링크",
+      "html": "<a href=\"#ds-login\" class=\"ds-link\">계정 연결 시작하기<svg width=\"17\" height=\"17\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a>",
+      "css": ".ds-link{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:6px;font:700 14px/1.5 var(--font-noto-sans-kr, \"Noto Sans KR\", sans-serif);letter-spacing:0;text-decoration:none;transition:color .16s,background-color .16s;gap:10px;min-height:48px;padding:10px 20px;background:#176a4b;color:#f6faf7}\n.ds-link:hover,.ds-link:active{background:#105438}\n.ds-link:focus-visible{outline:2px solid #176a4b;outline-offset:5px}\n@media(prefers-reduced-motion:reduce){.ds-link{transition:none}}"
+    },
+    {
+      "name": "로그인",
+      "kind": "button",
+      "refersTo": "button-login",
+      "description": "공개 페이지 헤더의 보조 링크",
+      "html": "<a href=\"#ds-login\" class=\"ds-link\">로그인<svg width=\"16\" height=\"16\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a>",
+      "css": ".ds-link{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:6px;font:700 14px/1.5 var(--font-noto-sans-kr, \"Noto Sans KR\", sans-serif);letter-spacing:0;text-decoration:none;transition:color .16s,background-color .16s;gap:8px;min-height:44px;padding:0 16px;border:1px solid #b9cbc0;color:#202b27;white-space:nowrap}\n.ds-link:hover,.ds-link:active{background:#e9f2ec}\n.ds-link:focus-visible{outline:2px solid #176a4b;outline-offset:5px}\n@media(prefers-reduced-motion:reduce){.ds-link{transition:none}}\n@media(max-width:640px){.ds-link{font-size:12px;min-height:38px;padding:0 10px}}"
+    },
+    {
+      "name": "캠페인 만들기 · 홈",
+      "kind": "button",
+      "refersTo": "button-campaign",
+      "description": "홈에서 캠페인 작성 화면으로 이동하는 링크",
+      "html": "<a class=\"ds-start\" href=\"#ds-campaign\"><svg width=\"20\" height=\"20\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5v14\"/></svg>캠페인 만들기</a>",
+      "css": ".ds-start{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;height:52px;padding:0 20px;border-radius:14px;background:#f26b3a;color:#fff8f2;font:700 15.2px/1.5 var(--font-noto-sans-kr, \"Noto Sans KR\", sans-serif);text-decoration:none;box-shadow:0 8px 24px rgba(192,69,27,.18);transition:transform 200ms cubic-bezier(.4,0,.2,1)}\n.ds-start:hover,.ds-start:active{background:#df582b;transform:translateY(-2px)}\n.ds-start:focus-visible{outline:2px solid #f26b3a;outline-offset:4px}"
+    },
+    {
+      "name": "캠페인 만들기 · 폼",
+      "kind": "button",
+      "refersTo": "button-submit",
+      "description": "작성한 캠페인의 생성 요청을 보내는 버튼",
+      "html": "<button class=\"ds-button\" type=\"button\"><svg width=\"16\" height=\"16\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5v14\"/></svg>캠페인 만들기</button>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;gap:8px;min-height:44px;border:1px solid;border-radius:8px;padding:0 16px;font:700 14px/20px var(--font-noto-sans-kr, \"Noto Sans KR\", sans-serif);transition:background-color .15s cubic-bezier(.4,0,.2,1);border-color:transparent;background:#f26b3a;color:#fff8f2}\n.ds-button:hover,.ds-button:active{background:#df582b}\n.ds-button:focus-visible{outline:2px solid #c04b24;outline-offset:2px}\n.ds-button:disabled{cursor:not-allowed;opacity:.5}"
+    },
+    {
+      "name": "요청 상태 확인 · 폼",
+      "kind": "button",
+      "refersTo": "button-check",
+      "description": "캠페인 생성 요청 결과를 다시 확인하는 보조 버튼",
+      "html": "<button class=\"ds-button\" type=\"button\"><svg width=\"16\" height=\"16\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 0 1 15.1-6.6L21 8m0-5v5h-5m5 4a9 9 0 0 1-15.1 6.6L3 16m0 5v-5h5\"/></svg>요청 상태 확인</button>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;gap:8px;min-height:44px;border:1px solid;border-radius:8px;padding:0 16px;font:700 14px/20px var(--font-noto-sans-kr, \"Noto Sans KR\", sans-serif);transition:background-color .15s cubic-bezier(.4,0,.2,1);border-color:#d8d0c8;background:transparent;color:#18212f}\n.ds-button:hover,.ds-button:active{background:#f3eee8}\n.ds-button:focus-visible{outline:2px solid #c04b24;outline-offset:2px}\n.ds-button:disabled{cursor:not-allowed;opacity:.5}"
+    },
+    {
+      "name": "홈 메뉴",
+      "kind": "nav",
+      "refersTo": "navigation-item",
+      "description": "데스크톱 메뉴에서 현재 위치와 다른 링크를 함께 표시한 예시",
+      "html": "<nav class=\"ds-nav\" aria-label=\"주요 메뉴\"><a href=\"#ds-top\" aria-current=\"page\"><svg width=\"19\" height=\"19\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 10 12 2l9 8v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z\"/></svg>홈</a><a href=\"#ds-performance\"><svg width=\"19\" height=\"19\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v16a2 2 0 0 0 2 2h16M9 17V9m4 8V5m4 12v-3\"/></svg>성과 보기</a></nav>",
+      "css": ".ds-nav{display:grid;gap:6px;max-width:207px;background:#fdfbf8}\n.ds-nav a{display:flex;box-sizing:border-box;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;font:600 15.04px/1.5 var(--font-noto-sans-kr, \"Noto Sans KR\", sans-serif);text-decoration:none;color:#657080;transition:color .15s,background-color .15s}\n.ds-nav a:hover,.ds-nav a:active{background:#f4efe9;color:#18212f}\n.ds-nav a[aria-current=page]{background:#feeae2;color:#b43c18}\n.ds-nav a:focus-visible{outline:2px solid #f26b3a;outline-offset:2px}"
+    },
+    {
+      "name": "캠페인 이름",
+      "kind": "input",
+      "refersTo": "input-campaign",
+      "description": "이름을 입력하는 필드와 연결된 한국어 레이블",
+      "html": "<label class=\"ds-label\" for=\"ds-name\">캠페인 이름</label><input class=\"ds-field\" id=\"ds-name\" type=\"text\" maxlength=\"128\" autocomplete=\"off\" required>",
+      "css": ".ds-label{display:block;font:700 14px/20px var(--font-noto-sans-kr, \"Noto Sans KR\", sans-serif);color:#18212f}\n.ds-field,.ds-field:hover,.ds-field:active{display:block;box-sizing:border-box;min-height:48px;width:100%;min-width:0;margin-top:8px;padding:8px 12px;border:1px solid #cfc7bf;border-radius:8px;background:#fff;color:#18212f;font:400 16px/24px var(--font-noto-sans-kr, \"Noto Sans KR\", sans-serif)}\n.ds-field:focus,.ds-field:focus-visible{border-color:#c04b24;outline:2px solid #c04b24}\n.ds-field:disabled{background:#e9ecef;color:#8a929e;opacity:1;cursor:not-allowed}"
+    },
+    {
+      "name": "성과 새로고침",
+      "kind": "button",
+      "refersTo": "button-refresh",
+      "description": "Google Ads 리포트의 기간 필터 옆에 놓이는 아이콘 버튼",
+      "html": "<button type=\"button\" class=\"ds-refresh\" aria-label=\"성과 새로고침\" title=\"성과 새로고침\"><svg width=\"17\" height=\"17\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 0 1 15.1-6.6L21 8m0-5v5h-5m5 4a9 9 0 0 1-15.1 6.6L3 16m0 5v-5h5\"/></svg></button>",
+      "css": ".ds-refresh{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:40px;width:40px;padding:0;border:1px solid #b8c4bd;border-radius:6px;background:#fdfefd;color:#202b26;cursor:pointer}\n.ds-refresh:hover,.ds-refresh:active{background:#eaf1ec}\n.ds-refresh:focus-visible{outline:2px solid #b84723;outline-offset:3px}\n.ds-refresh:disabled{opacity:.45;cursor:not-allowed}"
+    },
+    {
+      "name": "캠페인 상태",
+      "kind": "chip",
+      "refersTo": "chip-status",
+      "description": "Google Ads 표의 기본 상태와 사용 설정 상태",
+      "html": "<span class=\"ds-status\">일시중지</span> <span class=\"ds-status ds-enabled\">사용 설정</span>",
+      "css": ".ds-status{display:inline-block;padding:2px 6px;border-radius:4px;background:#edf1ee;color:#4f5d54;font:600 11.2px/1.5 var(--font-noto-sans-kr, \"Noto Sans KR\", sans-serif)}\n.ds-enabled{background:#e2f1e8;color:#1b6549}"
+    },
+    {
+      "name": "최근 30일 광고 결과",
+      "kind": "card",
+      "refersTo": "card-performance",
+      "description": "홈의 성과 요약과 최근 7일 막대. 숫자와 그래프는 미리보기용 예시다.",
+      "html": "<section class=\"ds-card\" aria-label=\"광고 결과 예시\"><div class=\"ds-head\"><div><p class=\"ds-caption\">최근 30일 광고 결과</p><p class=\"ds-metric\">광고 클릭 <span>9,750회</span><br>조회된 클릭 수예요.</p></div><a href=\"#ds-detail\">자세한 성과<svg width=\"16\" height=\"16\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14m-7-7 7 7-7 7\"/></svg></a></div><p class=\"ds-period\">2026-11-17 ~ 2026-12-16</p><div class=\"ds-bars\" role=\"img\" aria-label=\"최근 7일 광고 클릭 추이 예시\"><span style=\"height:31%\"></span><span style=\"height:45%\"></span><span style=\"height:29%\"></span><span style=\"height:65%\"></span><span style=\"height:52%\"></span><span style=\"height:100%\"></span><span style=\"height:68%\"></span></div></section>",
+      "css": ".ds-card{box-sizing:border-box;overflow:hidden;border-radius:28px;background:#18212f;color:#fffaf4;padding:28px 24px;font:400 16px/1.5 var(--font-noto-sans-kr, \"Noto Sans KR\", sans-serif)}\n.ds-head{display:flex;flex-direction:column;align-items:flex-start;gap:16px}\n.ds-caption{margin:0;color:#b8c5d5;font-size:14px;line-height:20px;font-weight:600}\n.ds-metric{margin:12px 0 0;font-size:25px;font-weight:800;line-height:1.25;letter-spacing:0}\n.ds-metric span{color:#ff9b72}\n.ds-head a{display:inline-flex;align-items:center;gap:6px;color:#ffd0bc;font-size:14px;line-height:20px;font-weight:700;text-decoration:none}\n.ds-head a:hover,.ds-head a:active{color:#fffaf4}\n.ds-head a:focus-visible{outline:2px solid #ff9b72;outline-offset:4px}\n.ds-period{margin:12px 0 0;color:#9eacbd;font-size:12px;line-height:20px}\n.ds-bars{display:flex;align-items:flex-end;height:128px;gap:10px;margin-top:36px}\n.ds-bars span{flex:1;background:#344356;border-radius:6px 6px 0 0}\n.ds-bars span:nth-child(6){background:#ff8a5b}\n@media(min-width:640px){.ds-card{padding:36px 32px}.ds-bars{gap:16px}}\n@media(min-width:640px){.ds-head{flex-flow:row wrap;justify-content:space-between}}\n@media(min-width:1024px){.ds-metric{font-size:38px}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "첫 광고를 위한 작업대",
+    "overview": "공개 페이지에서는 넓은 여백 사이로 계정 연결 버튼이 눈에 띈다. 홈에 들어오면 왼쪽에는 자주 쓰는 메뉴가, 인사말 옆에는 캠페인을 만드는 버튼이 있다. 처음 방문한 사람도 지금 할 일을 하나씩 찾을 수 있는 차분한 작업대에 가깝다.\n\n성과를 볼 때는 같은 정보를 두 가지 밀도로 보여 준다. 홈에서는 남색 바탕에 클릭 수를 한 문장으로 크게 쓰고, 상세 리포트에서는 숫자의 자릿수를 맞춰 여러 캠페인을 한 줄씩 비교하게 한다.",
+    "keyCharacteristics": [
+      "공개 페이지는 짙은 초록으로 계정 연결을, 홈은 귤빛 주황으로 캠페인 만들기를 강조한다.",
+      "한국어 설명은 어절을 살려 줄을 바꾸고, 리포트의 수치는 오른쪽 끝을 맞춘다.",
+      "홈은 넓은 색면과 둥근 모서리로, 상세 표는 가는 가로선으로 정보를 나눈다.",
+      "좁은 화면에서 홈 메뉴는 손이 닿는 하단에, 상세 메뉴는 필터 위에 놓인다."
+    ],
+    "rules": [],
+    "dos": [
+      "Do 공개 페이지의 계정 연결에는 `#176a4b`, 홈의 캠페인 작성에는 `#f26b3a`를 쓴다.",
+      "Do 캠페인 입력란의 최소 높이 48px과 레이블 간격 8px을 유지하고 키보드로 2px 포커스 선을 확인한다.",
+      "Do 리포트의 숫자 열에는 `tabular-nums`와 오른쪽 정렬을 함께 적용한다."
+    ],
+    "donts": [
+      "Don't 홈의 52px 작성 링크에 쓰는 그림자와 떠오르는 효과를 폼의 제출 버튼(최소 44px)에 옮기지 않는다.",
+      "Don't 좁은 화면에서 차트나 표 때문에 페이지 전체에 가로 스크롤이 생기게 하지 않는다. Google Ads 차트(최소 480px)와 Meta 표(최소 1150px)는 각 영역 안에서 스크롤한다.",
+      "Don't 조회되지 않은 값(—)을 실제로 집계된 0과 같은 숫자로 표시하지 않는다."
+    ]
+  }
+}
