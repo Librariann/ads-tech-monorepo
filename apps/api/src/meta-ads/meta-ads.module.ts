@@ -7,16 +7,16 @@ import {
 } from '../database/entities/advertising.entity';
 import { WorkspaceMember } from '../database/entities/workspace.entity';
 import { WorkspacesModule } from '../workspaces/workspaces.module';
-import { MetaAdsConnectionsService } from './meta-ads-connections.service';
+import { MetaAdsConnectionsService } from './accounts/connections.service';
 import {
   MetaAdsController,
   MetaAdsOAuthCallbackController,
 } from './meta-ads.controller';
-import { MetaAdsGraphService } from './meta-ads-graph.service';
-import { MetaAdsOAuthService } from './meta-ads-oauth.service';
-import { MetaAdsReportingService } from './meta-ads-reporting.service';
-import { MetaAdsStateService } from './meta-ads-state.service';
-import { MetaAdsTokenService } from './meta-ads-token.service';
+import { MetaAdsGraphService } from './client/graph.service';
+import { MetaAdsOAuthService } from './auth/oauth.service';
+import { MetaAdsReportingService } from './reporting/reporting.service';
+import { MetaAdsStateService } from './auth/state.service';
+import { MetaAdsTokenService } from './auth/token.service';
 
 @Module({
   imports: [

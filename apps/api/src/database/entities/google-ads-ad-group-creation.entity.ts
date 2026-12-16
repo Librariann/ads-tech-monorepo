@@ -12,7 +12,7 @@ import {
 import { User } from '../../users/entities/user.entity';
 import { AdAccount } from './advertising.entity';
 import { Workspace } from './workspace.entity';
-import type { SearchAdInput } from '../../google-ads/google-ads-search-ad-input';
+import type { SearchAdInput } from '../../google-ads/campaigns/search-ad-input';
 
 @Entity({ name: 'google_ads_ad_group_creations' })
 @Index(['workspaceId', 'requestId'], { unique: true })

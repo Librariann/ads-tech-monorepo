@@ -39,7 +39,7 @@ Campaign listing uses cursor pagination (100 per page), includes paused and zero
 
 ```sh
 pnpm exec jest --runInBand naver-ads
-node test/naver-ads-connections.integration.js
+node test/integration/naver-ads-connections.integration.js
 pnpm exec tsc --noEmit --incremental false
 ```
 
@@ -85,8 +85,8 @@ Production deployments must run migration `1793793600000-AddNaverAdsOperations.t
 Additional verification:
 
 ```sh
-node test/naver-ads-management.integration.js
-pnpm exec jest --runInBand naver-ads-management naver-ads-operation-schema
+node test/integration/naver-ads-management.integration.js
+pnpm exec jest --runInBand src/naver-ads/management naver-ads-operation-schema
 ```
 
 The PostgreSQL fixture uses a provider double and verifies dispatch/idempotency, conflicts, roles, tenant isolation, unresolved uniqueness, and stale recovery. It does not create real NAVER resources.

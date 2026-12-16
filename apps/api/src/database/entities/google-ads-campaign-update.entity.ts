@@ -13,7 +13,7 @@ import { User } from '../../users/entities/user.entity';
 import { Workspace } from './workspace.entity';
 import { GoogleAdsCampaignCreation } from './google-ads-campaign-creation.entity';
 import { GoogleAdsManagedAd } from './google-ads-managed-ad.entity';
-import type { SearchAdInput } from '../../google-ads/google-ads-search-ad-input';
+import type { SearchAdInput } from '../../google-ads/campaigns/search-ad-input';
 
 export type AdUpdateStatus = 'applying' | 'applied' | 'failed' | 'unknown';
 

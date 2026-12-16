@@ -50,13 +50,44 @@ Access tokens are JWTs with a short lifetime. Refresh tokens are rotated on
 every use, while session state and refresh-token hashes are stored in Redis.
 Logging out removes the Redis session and immediately revokes its access token.
 
+## Code and test layout
+
+Keep each integration's services, controllers and DTOs with the feature they
+implement. For example, Google Ads splits account discovery, campaigns, ad
+groups and reporting into `src/google-ads/{accounts,campaigns,ad-groups,reporting}`.
+The Google Ads client handles request URLs, headers and pagination. Shared
+report date rules live in `src/ads/reporting`, with provider-specific constraints
+kept in each integration.
+
+| Location | Contents |
+| --- | --- |
+| `src/<feature>/__tests__/*.spec.ts` | Unit and offline HTTP tests next to the code they cover |
+| `test/integration/*.integration.js` | Scripts using local PostgreSQL, Redis or the running API |
+| `test/e2e/*.e2e-spec.ts` | Nest application tests with a separate Jest configuration |
+| `test/fixtures/` | Reusable test data and workspace setup |
+| `test/helpers/` | API and database helpers for test scripts |
+
 ## Verification
 
 ```bash
 pnpm build
 pnpm lint
 pnpm test
+pnpm test src/google-ads/campaigns
+```
+
+For E2E and integration tests, use disposable local services. Build the API
+first for scripts that load modules from `dist`. Start the local API with
+`pnpm dev` for the HTTP integration scripts. The API and test process must
+use the same DB and Redis settings. The default API URL is
+`http://localhost:8000`, configurable with `API_BASE_URL`.
+
+```bash
 NODE_ENV=dev pnpm run test:e2e --runInBand
+pnpm run test:billing:pipeline
+pnpm run test:admin:integration
+node test/integration/google-ads-account-creation.integration.js
+node test/integration/google-ads-ad-group-creation.integration.js
 ```
 
 ## Database migrations

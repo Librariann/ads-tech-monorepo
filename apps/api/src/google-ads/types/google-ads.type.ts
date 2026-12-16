@@ -22,27 +22,24 @@ export type AccessibleGoogleAdsAccount = {
   loginCustomerId?: string;
 };
 
-export type GoogleAdsSearchResponse = {
-  results?: Array<{
-    customer?: {
-      id: string;
-      descriptiveName?: string;
-      manager?: boolean;
-      currencyCode?: string;
-      timeZone?: string;
-      status?: string;
-      testAccount?: boolean;
-    };
-    customerClient?: {
-      id: string;
-      descriptiveName?: string;
-      manager?: boolean;
-      currencyCode?: string;
-      timeZone?: string;
-      status?: string;
-      testAccount?: boolean;
-      level?: string;
-    };
-  }>;
-  nextPageToken?: string;
+export type GoogleAdsCustomerRow = {
+  customer?: {
+    id: string;
+    descriptiveName?: string;
+    manager?: boolean;
+    currencyCode?: string;
+    timeZone?: string;
+    status?: string;
+    testAccount?: boolean;
+  };
+  customerClient?: {
+    id: string;
+    descriptiveName?: string;
+    manager?: boolean;
+    currencyCode?: string;
+    timeZone?: string;
+    status?: string;
+    testAccount?: boolean;
+    level?: string;
+  };
 };

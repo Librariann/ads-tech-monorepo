@@ -7,14 +7,14 @@ import {
 } from '../database/entities/advertising.entity';
 import { WorkspacesModule } from '../workspaces/workspaces.module';
 import { WorkspaceMember } from '../database/entities/workspace.entity';
-import { NaverAdsApiService } from './naver-ads-api.service';
-import { NaverAdsCredentialsService } from './naver-ads-credentials.service';
+import { NaverAdsApiService } from './client/api.service';
+import { NaverAdsCredentialsService } from './auth/credentials.service';
 import { NaverAdsController } from './naver-ads.controller';
 import { NaverAdsService } from './naver-ads.service';
 import { NaverAdsOperation } from '../database/entities/naver-ads-operation.entity';
-import { NaverAdsManagementApiService } from './naver-ads-management-api.service';
-import { NaverAdsManagementService } from './naver-ads-management.service';
-import { NaverAdsManagementController } from './naver-ads-management.controller';
+import { NaverAdsManagementApiService } from './management/api.service';
+import { NaverAdsManagementService } from './management/management.service';
+import { NaverAdsManagementController } from './management/management.controller';
 
 @Module({
   imports: [

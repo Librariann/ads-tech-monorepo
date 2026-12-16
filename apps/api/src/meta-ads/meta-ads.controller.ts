@@ -22,9 +22,9 @@ import { WorkspaceRoles } from '../workspaces/decorators/workspace-roles.decorat
 import { WorkspaceMemberGuard } from '../workspaces/guards/workspace-member.guard';
 import { WorkspaceRoleGuard } from '../workspaces/guards/workspace-role.guard';
 import { WorkspaceContext } from '../workspaces/types/workspace-context.type';
-import { MetaAdsConnectionsService } from './meta-ads-connections.service';
-import { MetaAdsOAuthService } from './meta-ads-oauth.service';
-import { MetaAdsReportingService } from './meta-ads-reporting.service';
+import { MetaAdsConnectionsService } from './accounts/connections.service';
+import { MetaAdsOAuthService } from './auth/oauth.service';
+import { MetaAdsReportingService } from './reporting/reporting.service';
 import {
   MetaAdsCallbackDto,
   MetaAdsReportQueryDto,

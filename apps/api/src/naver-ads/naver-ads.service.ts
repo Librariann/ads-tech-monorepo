@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
+import { naverReportPeriod } from './reporting/report-period';
 import { EntitlementService } from '../billing/entitlement.service';
 import {
   AdAccount,
@@ -17,43 +18,12 @@ import {
   EntitlementResource,
 } from '../database/entities/enums';
 import { Workspace } from '../database/entities/workspace.entity';
-import { NaverAdsApiService, naverAdsFailure } from './naver-ads-api.service';
-import { NaverAdsCredentialsService } from './naver-ads-credentials.service';
+import { NaverAdsApiService, naverAdsFailure } from './client/api.service';
+import { NaverAdsCredentialsService } from './auth/credentials.service';
 import {
   NaverAdsReportQueryDto,
   RegisterNaverAdsAccountDto,
 } from './naver-ads.dto';
-
-export function naverReportPeriod(
-  input: Pick<NaverAdsReportQueryDto, 'dateFrom' | 'dateTo'>,
-  now = new Date(),
-) {
-  const today = new Date(now.getTime() + 9 * 3600_000)
-    .toISOString()
-    .slice(0, 10);
-  const dateTo = input.dateTo ?? today;
-  const dateFrom =
-    input.dateFrom ??
-    new Date(Date.parse(`${today}T00:00:00Z`) - 29 * 86400_000)
-      .toISOString()
-      .slice(0, 10);
-  const valid = (date: string) =>
-    /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-    Number.isFinite(Date.parse(`${date}T00:00:00Z`)) &&
-    new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) === date;
-  if (
-    !!input.dateFrom !== !!input.dateTo ||
-    !valid(dateFrom) ||
-    !valid(dateTo) ||
-    dateFrom > dateTo ||
-    dateTo > today ||
-    Date.parse(dateTo) - Date.parse(dateFrom) > 30 * 86400_000
-  )
-    throw new BadRequestException(
-      'Select a valid Naver reporting period of at most 31 days',
-    );
-  return { dateFrom, dateTo };
-}
 
 @Injectable()
 export class NaverAdsService {

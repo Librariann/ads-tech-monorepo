@@ -10,7 +10,7 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { User } from '../../users/entities/user.entity';
-import { NaverManagementAction } from '../../naver-ads/naver-ads-management.dto';
+import { NaverManagementAction } from '../../naver-ads/management/management.dto';
 import { AdAccount } from './advertising.entity';
 import { Workspace } from './workspace.entity';
 

@@ -360,7 +360,7 @@ pnpm dev
 pnpm test src/google-ads
 pnpm test
 pnpm build
-node test/google-ads-campaign-concurrency.integration.js
+node test/integration/google-ads-campaign-concurrency.integration.js
 ```
 
 현재 단위 테스트는 다음을 검증한다.

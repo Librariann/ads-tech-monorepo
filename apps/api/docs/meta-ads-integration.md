@@ -130,8 +130,8 @@ comparison against Meta Ads Manager must be completed with the real app.
 
 ```sh
 pnpm exec jest --runInBand src/meta-ads
-node test/meta-ads-connections.integration.js
-node test/meta-ads-state.integration.js
+node test/integration/meta-ads-connections.integration.js
+node test/integration/meta-ads-state.integration.js
 ```
 
 The integration scripts permit local PostgreSQL/Redis only. The registration test

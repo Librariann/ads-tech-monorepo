@@ -1,4 +1,5 @@
 import { IsOptional, IsString, Matches, MaxLength } from 'class-validator';
+import { ReportDatesDto } from '../ads/reporting/report-dates.dto';
 
 export class RegisterMetaAdsAccountDto {
   @IsString()
@@ -10,20 +11,10 @@ export class RegisterMetaAdsAccountDto {
   externalAccountId: string;
 }
 
-export class MetaAdsReportQueryDto {
+export class MetaAdsReportQueryDto extends ReportDatesDto {
   @IsString()
   @Matches(/^[1-9]\d{0,18}$/)
   accountId: string;
-
-  @IsOptional()
-  @IsString()
-  @Matches(/^\d{4}-\d{2}-\d{2}$/)
-  dateFrom?: string;
-
-  @IsOptional()
-  @IsString()
-  @Matches(/^\d{4}-\d{2}-\d{2}$/)
-  dateTo?: string;
 }
 
 export class MetaAdsCallbackDto {
